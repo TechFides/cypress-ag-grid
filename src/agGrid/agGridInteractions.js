@@ -352,7 +352,18 @@ function filterBySearchTerm(agGridElement, options) {
     operator !== filterOperator.notBlank
   ) {
     cy.get("@filterInput").then(($ele) => {
-      cy.wrap($ele).eq(searchInputIndex).clear().type(filterValue + '{enter}');
+      const input = $ele.eq(searchInputIndex);
+      const inputType = input.attr("type");
+
+      cy.wrap(input)
+          .clear()
+          .then(($input) => {
+            if (inputType === "date") {
+              cy.wrap($input).type(filterValue);
+            } else {
+              cy.wrap($input).type(filterValue + '{enter}');
+            }
+          });
     });
   }
 
